@@ -1,0 +1,58 @@
+export interface ArticleMeta {
+  slug: string
+  title: string
+  excerpt: string
+  category: string
+  categoryColor: string
+  date: string
+  readTime: string
+  coverImage: string
+  featured: boolean
+}
+
+export const articles: ArticleMeta[] = [
+  {
+    slug: 'osint-how-hackers-find-you',
+    title: 'How Hackers Use OSINT to Find You',
+    excerpt: "You post a photo. They find your city, your job, your routine.",
+    category: 'OSINT',
+    categoryColor: '#1a6b3c',
+    date: 'June 1, 2026',
+    readTime: '6 min',
+    coverImage: '/images/posts/osint-cover.jpg',
+    featured: true,
+  },
+  {
+    slug: 'phishing-red-flags',
+    title: '5 Phishing Red Flags Nobody Talks About',
+    excerpt: 'The link looked real. The email felt urgent. Classic.',
+    category: 'Phishing',
+    categoryColor: '#8b1a1a',
+    date: 'May 24, 2026',
+    readTime: '4 min',
+    coverImage: '/images/posts/phishing-cover.jpg',
+    featured: false,
+  },
+  {
+    slug: 'your-metadata-is-talking',
+    title: 'Your Metadata Is Talking. Are You Listening?',
+    excerpt: "Every file you send carries a shadow. Here's how to read it.",
+    category: 'Forensics',
+    categoryColor: '#1a3a6b',
+    date: 'May 15, 2026',
+    readTime: '7 min',
+    coverImage: '/images/posts/forensics-cover.jpg',
+    featured: false,
+  },
+  {
+    slug: 'social-engineering-playbook',
+    title: 'The Social Engineering Playbook',
+    excerpt: 'Nobody hacks the firewall when a human will open the door.',
+    category: 'Awareness',
+    categoryColor: '#6b5a1a',
+    date: 'May 8, 2026',
+    readTime: '8 min',
+    coverImage: '/images/posts/social-cover.jpg',
+    featured: false,
+  },
+]

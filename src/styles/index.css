@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  cursor: none;
+  background: #0a0a0a;
+  color: #f0efc8;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #1a6b3c;
+  color: #f0efc8;
+}
+
+:focus-visible {
+  outline: 1.5px solid #2d9e5f;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f1f1f;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1a6b3c;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+.animate-scanline {
+  animation: scanline 4s linear infinite;
+  opacity: 0.03;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.008);
+  }
+}
+.animate-breathe {
+  animation: breathe 6s ease-in-out infinite;
+}
+
+/* CRT shimmer on the "//" in blog header */
+.crt-slashes {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  color: #2d9e5f;
+}
+.crt-slashes::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(45, 158, 95, 0.35),
+    transparent
+  );
+  transform: translateY(-100%);
+  animation: crt-shimmer 2.5s linear infinite;
+}
+@keyframes crt-shimmer {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* Custom cursor hidden on touch devices */
+@media (hover: none) {
+  .cb-cursor {
+    display: none !important;
+  }
+  body {
+    cursor: auto;
+  }
+}
+
+/* highlight.js — cyberpunk green-on-dark */
+.hljs {
+  color: #c8e6c9;
+  background: transparent;
+}
+.hljs-comment,
+.hljs-quote {
+  color: #5a6b5a;
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in,
+.hljs-tag {
+  color: #2d9e5f;
+}
+.hljs-string,
+.hljs-attr,
+.hljs-template-tag {
+  color: #8fd19e;
+}
+.hljs-number,
+.hljs-literal,
+.hljs-symbol {
+  color: #6bcf8e;
+}
+.hljs-title,
+.hljs-name,
+.hljs-section,
+.hljs-function {
+  color: #f0efc8;
+}
+.hljs-variable,
+.hljs-template-variable,
+.hljs-params {
+  color: #c8e6c9;
+}
+.hljs-meta,
+.hljs-doctag {
+  color: #7a7a6a;
+}
+.hljs-addition {
+  color: #2d9e5f;
+}
+.hljs-deletion {
+  color: #8b1a1a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

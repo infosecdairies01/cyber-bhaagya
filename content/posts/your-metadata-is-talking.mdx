@@ -1,0 +1,71 @@
+---
+title: "Your Metadata Is Talking. Are You Listening?"
+slug: "your-metadata-is-talking"
+date: "2026-05-15"
+readTime: "7 min"
+category: "Forensics"
+categoryColor: "#1a3a6b"
+excerpt: "Every file you send carries a shadow. Here's how to read it."
+coverImage: "/images/posts/forensics-cover.jpg"
+featured: false
+tags: ["Forensics", "Metadata", "Privacy"]
+---
+
+## The File Behind the File
+
+Every document, photo, and PDF you share carries a second layer of information you never typed: metadata. It's the file describing itself — who made it, when, where, with what, and sometimes what it used to say.
+
+Digital forensics analysts read this layer for a living. So do people with worse intentions.
+
+## What Your Photos Confess
+
+A photo from a modern phone can embed:
+
+| Field | What it reveals |
+| --- | --- |
+| GPS coordinates | Where the photo was taken, to the meter |
+| Timestamp | When, to the second |
+| Device model | What phone or camera you own |
+| Software tags | Which apps edited it |
+
+Most big social platforms strip EXIF data on upload. But email attachments, cloud-drive shares, and many messaging apps in "document" mode send the original file — coordinates and all.
+
+<Callout>
+  The danger zone isn't your Instagram feed. It's the photo you attach
+  directly — to a marketplace listing, a rental application, a forum post.
+  Direct file transfers keep the shadow attached.
+</Callout>
+
+## Documents Have Long Memories
+
+Office documents and PDFs are chattier than photos:
+
+- **Author fields** carry real names and usernames from the machine that created them — including the name of whoever wrote the template a decade ago.
+- **Revision data** can preserve earlier versions of "final" documents.
+- **Comments and tracked changes** survive more often than people expect. "Accepted all changes" is not the same as "removed the history."
+
+> More than one corporate leak investigation has been solved not by the document's content, but by the author field nobody thought to check.
+
+## Reading the Shadow Yourself
+
+Want to see what a file says about you? On most systems you can inspect properties directly, or use a metadata tool:
+
+```bash
+# exiftool — the standard for reading file metadata
+exiftool vacation.jpg
+
+# Strip all metadata from a copy
+exiftool -all= -o clean_vacation.jpg vacation.jpg
+```
+
+Run it on the last five files you sent someone. The point isn't fear — it's calibration. You can't manage what you've never seen.
+
+## A Cleaner Sharing Routine
+
+1. **Screenshot instead of forward** when the content matters but the file doesn't. Screenshots are (mostly) born clean.
+2. **Use "Save as PDF" for documents** going outside your org — it drops most editing history, though not author fields. Check those manually.
+3. **Disable location capture** in your camera app unless you actively want geotagged archives.
+4. **Strip before you upload** anything to public spaces: forums, listings, portfolios.
+5. **Name files like strangers will read them.** `final_v3_RealName_salary_negotiation.docx` leaks from the filename alone.
+
+Your files will keep talking either way. The only question is whether you've heard what they say before someone else does.

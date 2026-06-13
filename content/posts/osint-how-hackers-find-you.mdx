@@ -1,0 +1,68 @@
+---
+title: "How Hackers Use OSINT to Find You"
+slug: "osint-how-hackers-find-you"
+date: "2026-06-01"
+readTime: "6 min"
+category: "OSINT"
+categoryColor: "#1a6b3c"
+excerpt: "You post a photo. They find your city, your job, your routine. Here's exactly how."
+coverImage: "/images/posts/osint-cover.jpg"
+featured: true
+tags: ["OSINT", "Privacy", "Social Media"]
+---
+
+## The Photo You Posted This Morning
+
+You thought it was just a coffee shop photo. Warm light, a latte, your laptop half-open in the corner of the frame. Forty-three likes by lunchtime.
+
+Here's what someone doing open-source intelligence — OSINT — sees in that same photo: the café's logo on the cup, a street sign reflected in the window, a sticker on your laptop from a conference only people in your industry attend, and a timestamp that says you're there every Tuesday around nine.
+
+No hacking happened. You published all of it.
+
+<Callout>
+  OSINT isn't about breaking into anything. It's about assembling the pieces
+  you've already left in public. The fix isn't paranoia — it's awareness of
+  what each post reveals when combined with the rest.
+</Callout>
+
+## What "Open Source" Really Means
+
+Open-source intelligence is the practice of building a profile from publicly available information: social media posts, tagged photos, public records, old forum accounts, conference attendee lists, even the reviews you leave on maps.
+
+Each fragment is harmless on its own. The risk lives in the *aggregate*:
+
+- A gym selfie reveals your neighborhood and schedule.
+- A LinkedIn update reveals your employer and team.
+- A birthday post from a friend reveals your date of birth.
+- A reused username connects your professional profile to that account from 2014 you forgot existed.
+
+> Attackers don't need to find everything. They need to find enough — and "enough" is usually three or four data points.
+
+## The Routine Is the Real Leak
+
+Single facts age out. Routines don't. If your runs, commutes, and coffee stops are public, you've published a schedule. Patterns are what turn information into opportunity — for stalkers, burglars, and social engineers crafting that perfectly-timed fake delivery notification.
+
+## Reading Your Own Shadow
+
+The best defense is to run the playbook on yourself. Once a quarter, spend twenty minutes searching like a stranger would:
+
+```bash
+# Search your usernames, not just your name
+"yourhandle" site:reddit.com
+"yourhandle" site:pastebin.com
+
+# Find pages that mention you but don't link you
+"Your Name" "your city" -site:linkedin.com
+```
+
+Check what a logged-out browser sees on each of your profiles. Check which photos you're tagged in. Check what your friends' public posts say about you — your perimeter includes people who love you and overshare.
+
+## Five Moves That Actually Help
+
+1. **Audit your tags.** Turn on tag review so nothing appears on your profile without approval.
+2. **Post later, not live.** Share the trip after you're home. Real-time location is the single most useful thing you can stop giving away.
+3. **Break username reuse.** Your professional handle and your hobby accounts don't need to match.
+4. **Trim old accounts.** Every dead profile is a frozen snapshot of your past data practices.
+5. **Assume aggregation.** Before posting, ask: what does this reveal *combined with* everything else on my profile?
+
+She watches because that's the job. Make sure there's less to see.
