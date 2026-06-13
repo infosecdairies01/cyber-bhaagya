@@ -1,0 +1,236 @@
+---
+title: "6 Devices That Shouldn't Exist — And Exactly How to Protect Yourself From Each One"
+slug: "6-hacker-devices-how-to-protect-yourself"
+date: "2026-06-13"
+readTime: "11 min"
+category: "Hardware"
+categoryColor: "#6b1a1a"
+excerpt: "They're legal to buy. They've been used in real attacks. Here's what each device actually does to you — and the specific steps that stop it."
+coverImage: "/images/posts/hacker-devices-cover.jpg"
+featured: false
+tags: ["Hardware", "Physical Security", "Privacy", "Defense"]
+---
+
+{/* IMAGE PLACEHOLDER ↓
+    File: public/images/posts/hacker-devices-cover.jpg
+    Suggested: dark flat-lay of a Flipper Zero, HackRF, and USB cable on a black surface,
+    or a stylized graphic of 6 glowing device silhouettes on black. Aspect ratio 16:9.
+*/}
+
+## The Part Nobody Explains
+
+Every time these devices surface online, the conversation dies at the demo. Someone plugs in a cable, a phone unlocks, a door opens — and the audience either panics or dismisses it as hacker fantasy.
+
+What gets skipped is the part that actually matters: **what to do about it**.
+
+All six devices on this list are commercially available. All six have documented real-world use against real people. And for every single one of them, there are concrete, actionable defenses — most of which cost nothing but a habit change.
+
+This article is not about fear. It's about what you do after you understand the threat.
+
+---
+
+## 1. Cellebrite UFED — The Phone That Unlocks Phones
+
+{/* IMAGE PLACEHOLDER ↓
+    File: public/images/posts/cellebrite-ufed.jpg
+    Suggested: a generic "forensic extraction device" graphic or a locked phone screen
+    with a cable going into a black box. Keep it abstract — no real Cellebrite branding.
+    Size: 800x450 or similar wide.
+*/}
+
+Cellebrite's Universal Forensic Extraction Device is used by law enforcement globally to extract data from locked and encrypted phones. Deleted messages, wiped photos, app data, location history — extracted in minutes. No passcode, no cooperation required for many device models.
+
+The sales pitch is forensics. The reality is that the device has leaked, been resold, and has appeared in contexts far outside law enforcement.
+
+### How to Actually Protect Yourself
+
+**Enable full-disk encryption.** On modern iPhones it's on by default when you set a passcode. On Android, go to Settings → Security → Encryption and confirm it's active. Encryption doesn't make extraction impossible, but it dramatically narrows which Cellebrite models and methods work.
+
+**Use a strong alphanumeric passcode — not biometric alone.** A six-digit PIN is crackable through brute force. A 12+ character alphanumeric passcode raises the extraction time from minutes to practically infeasible on current tools.
+
+```text
+Weak:    123456  →  crackable in seconds
+Better:  9-digit random PIN  →  minutes to hours  
+Strong:  "correct-horse-red-desk"  →  years, if ever
+```
+
+**Enable Lockdown Mode (iPhone) or equivalent hardening.** On iOS 16+, Settings → Privacy & Security → Lockdown Mode disables the USB data connection used by many extraction tools. This is the single most effective technical control for mobile forensic threats.
+
+**Power off before you hand your device to anyone.** Most forensic exploits require a device that has been unlocked at least once since boot. "Before First Unlock" (BFU) state significantly limits what can be extracted.
+
+<Callout>
+  The most powerful protection against mobile forensic extraction is a phone
+  that's off. Power-off before crossing a border, entering a high-risk
+  situation, or handing your device anywhere. Boot + passcode before first
+  unlock is the strongest cryptographic state your phone can be in.
+</Callout>
+
+---
+
+## 2. HackRF One — The Ear That Hears Everything
+
+{/* IMAGE PLACEHOLDER ↓
+    File: public/images/posts/hackrf-one.jpg
+    Suggested: a spectrum analyzer waveform visualization on dark background,
+    or abstract radio waves graphic. 800x450.
+*/}
+
+HackRF One is a software-defined radio (SDR) that can receive and transmit signals from 1 MHz to 6 GHz — covering car key fobs, baby monitors, hotel keycards, drone control channels, cellular bands, and more. It captures signals, records them, and replays them.
+
+The threat isn't theoretical. Relay attacks against car key fobs using SDR tools have been documented extensively. Your car doesn't verify whether the signal is live or replayed.
+
+### How to Actually Protect Yourself
+
+**For your car — use a Faraday pouch for your key fob.** A signal-blocking pouch (under £10 on any electronics retailer) means the fob's proximity signal can't be captured by a nearby device. Test it: put your keys in the pouch and try unlocking your car. If it doesn't unlock, it's working.
+
+**Disable keyless entry when parked at home.** Many manufacturers let you disable passive entry through the app or a setting in the car itself. Use it. At home, the threat window is widest because attackers have time.
+
+**Don't pair devices over wireless in public.** Bluetooth pairing broadcasts discoverable signals. Do it at home. Similarly, avoid making changes to smart home devices from public networks where signals can be observed.
+
+**For wireless security cameras and baby monitors — use encrypted protocols.** Z-Wave S2, Zigbee 3.0, and modern WiFi protocols with WPA3 encrypt the signal itself, making capture useless without the encryption key.
+
+> The rule for radio signals: if the device doesn't encrypt its transmissions, assume anything it broadcasts can be captured, stored, and replayed by someone standing nearby.
+
+---
+
+## 3. Proxmark3 — The Card Cloner in a Pocket
+
+{/* IMAGE PLACEHOLDER ↓
+    File: public/images/posts/proxmark3.jpg
+    Suggested: a stylized illustration of an access card with radio waves emanating from it,
+    overlaid on dark background. Or a wallet with cards and a scanning "ghost" overlay. 800x450.
+*/}
+
+Proxmark3 reads, emulates, and clones RFID and NFC cards — the kind used for office access, hotel rooms, parking garages, gym lockers, and transit cards. Many of these cards still use decades-old protocols (Mifare Classic, HID Prox) with no meaningful encryption.
+
+It doesn't need contact. It needs proximity — which, in an elevator or queue, you don't control.
+
+### How to Actually Protect Yourself
+
+**Use an RFID-blocking wallet or sleeve.** This is the highest-leverage, lowest-cost defense available. A Faraday sleeve blocks the electromagnetic field that Proxmark3 and similar readers use to power the card. Your card literally cannot be read when inside it.
+
+**Ask what protocol your office card uses.** If the answer is "HID Prox," "Mifare Classic," or "EM4100" — these are legacy, insecure protocols. Ask IT when they're upgrading to SEOS, DESFire EV2, or equivalent. Legacy cards are clonable in seconds.
+
+**Treat your access card like a house key.** Don't leave it on your desk. Don't loan it. Report it missing immediately — not "when I find it." A cloned card looks like yours to the system; it just works twice.
+
+<Callout>
+  NFC payments on your phone (Apple Pay, Google Pay) are safer than
+  contactless cards because they generate a one-time token per transaction.
+  Even a perfect capture of the NFC signal produces nothing reusable.
+  Where you have a choice, tap with your phone instead of your card.
+</Callout>
+
+---
+
+## 4. O.MG Cable — The Charging Cable That Isn't
+
+{/* IMAGE PLACEHOLDER ↓
+    File: public/images/posts/omg-cable.jpg
+    Suggested: a close-up of a USB-C cable on dark surface, with a subtle glowing
+    circuit-board pattern inside the cable's tip. Keep it abstract. 800x450.
+*/}
+
+O.MG Cable looks, feels, and works like a normal charging cable. It charges your device. It also contains a tiny embedded server inside the connector housing that, once plugged in, creates a WiFi hotspot and gives a remote attacker full keystroke injection and file access on your machine.
+
+You can't tell by looking. Nobody can.
+
+### How to Actually Protect Yourself
+
+**Never use a cable you didn't buy yourself.** This is the complete defense — it covers every variation of this attack. Borrowed cables, conference swag cables, cables left on hotel desks: don't use them. Carry your own.
+
+**Use a USB data blocker ("USB condom") when charging from untrusted ports.** A data blocker passes power but physically disconnects the data pins, so even a compromised cable or port can't communicate with your device. They cost under £5 and are small enough to live in your bag.
+
+**On iPhone — always use "Don't Trust" when the prompt appears on an unknown cable.** If your phone asks whether to trust a device when you plug in a cable, that's the OS detecting a data connection. A pure charger never triggers this prompt.
+
+**On Mac — disable the Thunderbolt bridge and use USB Restricted Mode.** System Preferences → Security allows you to restrict USB accessories to only connect when the Mac is unlocked, giving you a window to reject unknown devices before they enumerate.
+
+> The rule of thumb: own your entire charging chain. Cable, brick, port. If any link in that chain belonged to someone else, don't trust it with a device that holds your life.
+
+---
+
+## 5. WiFi Pineapple — The Network That Was Never Real
+
+{/* IMAGE PLACEHOLDER ↓
+    File: public/images/posts/wifi-pineapple.jpg
+    Suggested: a café interior graphic with a stylized "honeypot" WiFi signal icon
+    in the center, emanating from a small black device on a table. 800x450.
+*/}
+
+Your phone carries a list of every WiFi network you've ever connected to. It broadcasts probe requests asking for these networks constantly, silently, in the background. WiFi Pineapple listens to those probes and responds: "Yes, that's me. Connect."
+
+Your phone connects automatically. You see nothing. All your traffic goes through it first.
+
+### How to Actually Protect Yourself
+
+**Delete saved networks you no longer use.** On iOS: Settings → WiFi → Edit, remove old networks. On Android: WiFi settings → Saved Networks, remove them. The fewer networks your phone knows, the fewer probe requests it broadcasts, the smaller your attack surface.
+
+**Disable "auto-join" for any public or travel network.** Keep auto-join only for networks you trust completely — your home, your own hotspot. For everything else, connect manually each time.
+
+**Use a VPN on any network you don't control.** A VPN encrypts your traffic before it leaves your device, so even if Pineapple intercepts every packet, it sees encrypted noise. Mullvad, ProtonVPN, and similar providers have audited no-log policies and work well on mobile.
+
+**Forget the network as soon as you leave.** Airport WiFi. Hotel WiFi. Conference WiFi. Once you're done, delete it. Takes five seconds.
+
+<Callout>
+  The strongest protection against evil twin attacks is simple: turn off WiFi
+  when you're not using it. Mobile data is always preferable to unknown public
+  WiFi. Your carrier can see your traffic — a stranger with a Pineapple
+  shouldn't be able to.
+</Callout>
+
+---
+
+## 6. Flipper Zero — The Master Key That Fits in a Pocket
+
+{/* IMAGE PLACEHOLDER ↓
+    File: public/images/posts/flipper-zero.jpg
+    Suggested: stylized pixel art or illustration of a small dolphin-themed device
+    on a dark background, with small icons representing RFID/IR/radio signals around it.
+    Do NOT use real product photos — stylized/illustrated only. 800x450.
+*/}
+
+Flipper Zero does a bit of everything in one device the size of a large lighter: reads and clones RFID access cards, reads contactless payment cards (not CVV, but still), emulates infrared remotes for every TV and projector in a room, and transmits on Sub-GHz frequencies to interact with gate remotes, sensors, and older wireless devices.
+
+It's legal in most countries. It's documented as a security research tool. It has also appeared in theft and social engineering scenarios.
+
+### How to Actually Protect Yourself
+
+**The RFID defenses from Proxmark3 apply here directly.** Faraday wallet, ask about your card's protocol, treat your card like a key. Flipper uses the same attack surface.
+
+**For IR (infrared remotes) — there's no privacy threat, only nuisance.** IR has no authentication; any remote can control any compatible device. Flipper's IR functions affect smart TVs, projectors, and similar devices. Inconvenient but not a data threat.
+
+**For Sub-GHz — replace old wireless devices.** Older garage door remotes, gate openers, and weather sensors often use fixed codes with no rolling security. If your garage door remote is more than ten years old, its manufacturer likely offers an upgrade. Modern rolling-code remotes change their transmission on every use — replay doesn't work.
+
+**For NFC payment cards — same defense as Proxmark3.** Flipper can read the card number and expiry from many contactless cards. A Faraday sleeve blocks this. Alternatively, go digital: Apple Pay and Google Pay tokens aren't reusable even if captured.
+
+> Flipper Zero is, at its core, a demonstration that dozens of everyday devices are implicitly trusting everything that speaks their protocol. The fix isn't to fear the toy — it's to replace the devices in your life that rely on trust alone.
+
+---
+
+## The Pattern Behind All Six
+
+Every device on this list exploits the same architectural flaw: a system that trusts input without verifying identity.
+
+The phone trusts the cable. The access point trusts the WiFi probe. The garage door trusts the frequency. The RFID reader trusts the card number.
+
+Modern security is built on two principles these devices reveal the absence of: **encryption** (making captured data unreadable) and **authentication** (verifying that the sender is who they claim). Where either is missing, a device with the right hardware can walk through the gap.
+
+Your personal defense map:
+
+| Threat                  | First defense               | Second defense               |
+|-------------------------|-----------------------------|------------------------------|
+| Mobile extraction       | Strong passcode + power off | Lockdown Mode (iOS)          |
+| Radio interception      | Faraday pouch for key fob   | Disable passive entry        |
+| RFID cloning            | Faraday wallet              | Ask about card protocol      |
+| Malicious cable         | Own your cables             | USB data blocker             |
+| Evil twin WiFi          | VPN always on public nets   | Delete saved networks        |
+| Sub-GHz / IR replay     | Rolling-code devices        | Faraday wallet (for NFC)     |
+
+None of these require a cybersecurity degree. Most take under ten minutes to implement. The ones that cost money cost under £20.
+
+The devices exist. The attacks are real. The defenses are simpler than the threat feels.
+
+Start with the Faraday wallet and the VPN. Do both this week.
+
+---
+
+*The six devices described here are commercially available security research and law enforcement tools. Their capabilities are documented by their manufacturers and widely covered in security literature. The defenses in this article are practical countermeasures used by security professionals.*

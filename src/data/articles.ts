@@ -10,7 +10,19 @@ export interface ArticleMeta {
   featured: boolean
 }
 
+// Sorted newest-first — always keep this order so UI doesn't need to sort
 export const articles: ArticleMeta[] = [
+  {
+    slug: '6-hacker-devices-how-to-protect-yourself',
+    title: '6 Devices That Shouldn\'t Exist — And How to Protect Yourself From Each',
+    excerpt: "They're legal to buy. They've been used in real attacks. Here's what each device does to you — and the exact steps that stop it.",
+    category: 'Hardware',
+    categoryColor: '#6b1a1a',
+    date: 'June 13, 2026',
+    readTime: '11 min',
+    coverImage: '/images/posts/hacker-devices-cover.jpg',
+    featured: false,
+  },
   {
     slug: 'osint-how-hackers-find-you',
     title: 'How Hackers Use OSINT to Find You',

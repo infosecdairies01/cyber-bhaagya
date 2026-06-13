@@ -12,7 +12,8 @@ export default function Blog() {
   const [category, setCategory] = useState('All')
 
   const isDefault = query.trim() === '' && category === 'All'
-  const featured = isDefault ? articles.find((a) => a.featured) : undefined
+  // Always surface the newest article (index 0) as the hero when no filter is active
+  const featured = isDefault ? articles[0] : undefined
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()

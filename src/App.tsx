@@ -22,8 +22,14 @@ function PageFallback() {
 
 function ScrollToTop() {
   const { pathname } = useLocation()
+  // Disable browser scroll restoration so it never jumps to a saved position
   useEffect(() => {
-    window.scrollTo(0, 0)
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual'
+    }
+  }, [])
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
   }, [pathname])
   return null
 }
