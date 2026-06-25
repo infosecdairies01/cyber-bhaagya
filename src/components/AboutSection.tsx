@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from 'react'
 // Each line: type = render style, text = full string, speed = ms/char (0 = instant)
 const SCRIPT = [
   { type: 'prompt', text: 'whoami',                                       speed: 70 },
-  { type: 'output', text: 'cyber-bhaagya@anon',                           speed: 0  },
+  { type: 'output', text: 'cyber-bhagya@anon',                           speed: 0  },
   { type: 'blank',  text: '',                                              speed: 0  },
   { type: 'prompt', text: 'cat .profile',                                  speed: 70 },
   { type: 'fence',  text: '---',                                           speed: 0  },
-  { type: 'kv',     text: 'name: Cyber Bhaagya',                          speed: 28 },
+  { type: 'kv',     text: 'name: Cyber Bhagya',                          speed: 28 },
   { type: 'kv',     text: 'role: anonymous cybersecurity researcher',      speed: 18 },
   { type: 'kv',     text: 'motive: awareness. anonymity. impact.',         speed: 18 },
   { type: 'kv',     text: 'location: [REDACTED]',                         speed: 28 },
@@ -152,7 +152,7 @@ export default function AboutSection() {
             <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
             <span className="h-3 w-3 rounded-full bg-[#28c840]" />
             <span className="mx-auto font-mono text-[11px] tracking-widest text-cb-muted/50">
-              bash — cyber-bhaagya@anon: ~
+              bash — cyber-bhagya@anon: ~
             </span>
           </div>
 

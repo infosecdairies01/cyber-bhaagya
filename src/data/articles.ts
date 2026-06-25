@@ -13,6 +13,17 @@ export interface ArticleMeta {
 // Sorted newest-first — always keep this order so UI doesn't need to sort
 export const articles: ArticleMeta[] = [
   {
+    slug: 'ai-jailbreaking-complete-guide',
+    title: 'AI Jailbreaking: The Complete Guide to the Technique That Breaks Every AI',
+    excerpt: "Every AI has rules. A jailbreak convinces it to forget them — without hacking a single line of code. Here's the full story: how it works, the real incidents, and where to learn.",
+    category: 'AI Security',
+    categoryColor: '#2d1a6b',
+    date: 'June 25, 2026',
+    readTime: '14 min',
+    coverImage: '/images/posts/ai-jailbreaking-cover.jpg',
+    featured: true,
+  },
+  {
     slug: '6-hacker-devices-how-to-protect-yourself',
     title: '6 Devices That Shouldn\'t Exist — And How to Protect Yourself From Each',
     excerpt: "They're legal to buy. They've been used in real attacks. Here's what each device does to you — and the exact steps that stop it.",

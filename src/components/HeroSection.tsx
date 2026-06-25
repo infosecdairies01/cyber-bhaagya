@@ -99,7 +99,7 @@ export default function HeroSection() {
             className="mb-2 font-sans text-[11px] font-medium text-cb-hover"
             style={{ letterSpacing: '3px' }}
           >
-            &gt; CYBER BHAAGYA
+            &gt; CYBER BHAGYA
           </p>
           <p className="mb-5 max-w-[240px] font-sans text-[13px] leading-[1.7] text-cb-muted">
             field notes from the underground.
@@ -122,7 +122,7 @@ export default function HeroSection() {
           </div>
         </motion.div>
 
-        {/* bottom-right — what is cyber bhaagya? */}
+        {/* bottom-right — what is cyber bhagya? */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -131,13 +131,13 @@ export default function HeroSection() {
         >
           <button
             type="button"
-            aria-label="What is Cyber Bhaagya?"
+            aria-label="What is Cyber Bhagya?"
             className="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/[0.08] backdrop-blur"
           >
             <Play size={12} className="text-white" aria-hidden="true" />
           </button>
           <span className="font-sans text-[13px] text-cb-muted">
-            what is cyber bhaagya?
+            what is cyber bhagya?
           </span>
         </motion.div>
 

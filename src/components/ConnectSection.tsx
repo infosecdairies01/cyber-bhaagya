@@ -44,13 +44,13 @@ export default function ConnectSection() {
         let&apos;s connect.
       </p>
       <motion.a
-        href="https://instagram.com/CyberBhaagya"
+        href="https://instagram.com/CyberBhagya"
         target="_blank"
         rel="noopener noreferrer"
         whileHover={{ scale: 1.02 }}
         className="inline-block rounded-full bg-cb-accent px-8 py-3.5 font-sans text-[15px] font-medium text-cb-text transition-colors duration-200 hover:bg-cb-hover"
       >
-        Follow @CyberBhaagya on Instagram ↗
+        Follow @CyberBhagya on Instagram ↗
       </motion.a>
       <p className="mt-4 font-sans text-[13px] text-cb-muted">
         DM me &lsquo;PROTECT&rsquo; for a free security checklist

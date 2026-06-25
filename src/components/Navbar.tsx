@@ -45,11 +45,11 @@ export default function Navbar() {
           to="/"
           className="flex flex-row items-center gap-3"
           onClick={() => setOpen(false)}
-          aria-label="Cyber Bhaagya — home"
+          aria-label="Cyber Bhagya — home"
         >
           <span className="h-1.5 w-1.5 animate-blink rounded-full bg-cb-accent" />
           <span className="font-display text-[22px] text-cb-text">
-            Cyber Bhaagya
+            Cyber Bhagya
           </span>
         </NavLink>
 
