@@ -13,6 +13,17 @@ export interface ArticleMeta {
 // Sorted newest-first — always keep this order so UI doesn't need to sort
 export const articles: ArticleMeta[] = [
   {
+    slug: 'malware-dwell-time-194-days',
+    title: '3 Seconds Was Just The Beginning — What Malware Does For The Next 194 Days',
+    excerpt: "The ransomware is the last thing that happens. Here's what happened in the 194 days before that.",
+    category: 'Malware',
+    categoryColor: '#6b1a1a',
+    date: 'June 29, 2026',
+    readTime: '12 min',
+    coverImage: '/images/posts/malware-dwell-cover.jpg',
+    featured: true,
+  },
+  {
     slug: 'ai-jailbreaking-complete-guide',
     title: 'AI Jailbreaking: The Complete Guide to the Technique That Breaks Every AI',
     excerpt: "Every AI has rules. A jailbreak convinces it to forget them — without hacking a single line of code. Here's the full story: how it works, the real incidents, and where to learn.",
