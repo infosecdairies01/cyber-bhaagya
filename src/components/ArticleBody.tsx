@@ -10,6 +10,27 @@ function Callout({ children }: { children?: ReactNode }) {
   )
 }
 
+function StatCallout({ stat, label, source }: { stat: string; label: string; source?: string }) {
+  return (
+    <div className="my-10 rounded-xl border border-cb-accent bg-[#0a1a0f] px-8 py-10 text-center">
+      <div className="font-display text-[64px] font-bold leading-none text-cb-hover">{stat}</div>
+      <div className="mx-auto mt-4 max-w-[500px] font-sans text-[16px] leading-relaxed text-cb-text">{label}</div>
+      {source && <div className="mt-3 font-sans text-[12px] text-cb-muted">{source}</div>}
+    </div>
+  )
+}
+
+function IncidentBox({ title, children }: { title: string; children?: ReactNode }) {
+  return (
+    <div className="my-8 rounded-xl border border-cb-border bg-[#0f0f0f] p-6">
+      <div className="mb-1 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-cb-muted">Real Incident</div>
+      <hr className="my-3 border-cb-border" />
+      <h4 className="mb-4 font-display text-[20px] font-bold text-cb-text">{title}</h4>
+      {children}
+    </div>
+  )
+}
+
 function Pre(props: ComponentPropsWithoutRef<'pre'>) {
   const ref = useRef<HTMLPreElement>(null)
   const [copied, setCopied] = useState(false)
@@ -131,6 +152,8 @@ const components = {
     <td className="border-b border-cb-border px-3 py-2 text-cb-muted" {...props} />
   ),
   Callout,
+  StatCallout,
+  IncidentBox,
 }
 
 export default function ArticleBody({ children }: { children: ReactNode }) {
