@@ -13,6 +13,17 @@ export interface ArticleMeta {
 // Sorted newest-first — always keep this order so UI doesn't need to sort
 export const articles: ArticleMeta[] = [
   {
+    slug: 'wireshark-the-complete-breakdown',
+    title: 'Wireshark — The Complete Breakdown',
+    excerpt: "Every time you go online, your device is talking — in packets, hundreds of times a second. Wireshark makes that invisible conversation visible. Every column, every filter, every feature, section by section.",
+    category: 'Networking',
+    categoryColor: '#1a5a6b',
+    date: 'July 6, 2026',
+    readTime: '15 min',
+    coverImage: '/images/posts/wireshark-cover.jpg',
+    featured: true,
+  },
+  {
     slug: 'malware-dwell-time-194-days',
     title: '3 Seconds Was Just The Beginning — What Malware Does For The Next 194 Days',
     excerpt: "The ransomware is the last thing that happens. Here's what happened in the 194 days before that.",

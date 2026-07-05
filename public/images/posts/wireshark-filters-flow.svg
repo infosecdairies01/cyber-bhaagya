@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340">
+  <defs>
+    <marker id="arrG" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#2d9e5f"/>
+    </marker>
+    <marker id="arrM" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#a06bd6"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="340" rx="14" fill="#0d0d0d"/>
+  <rect width="960" height="340" rx="14" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+
+  <text x="480" y="34" font-family="Inter, ui-sans-serif, sans-serif" font-size="12" font-weight="600" fill="#7a7a6a" text-anchor="middle" letter-spacing="3">CAPTURE FILTER vs DISPLAY FILTER</text>
+
+  <!-- divider -->
+  <line x1="480" y1="55" x2="480" y2="300" stroke="#1f1f1f" stroke-width="1"/>
+
+  <!-- LEFT: capture filter -->
+  <text x="240" y="65" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#2d9e5f" text-anchor="middle" letter-spacing="1">CAPTURE FILTER</text>
+  <text x="240" y="82" font-family="Inter, sans-serif" font-size="10" fill="#7a7a6a" text-anchor="middle">decides what gets recorded — before capture starts</text>
+
+  <!-- raw traffic dots -->
+  <g>
+    <circle cx="60" cy="120" r="5" fill="#2d9e5f"/>
+    <circle cx="60" cy="140" r="5" fill="#7a7a6a"/>
+    <circle cx="60" cy="160" r="5" fill="#7a7a6a"/>
+    <circle cx="60" cy="180" r="5" fill="#2d9e5f"/>
+    <circle cx="60" cy="200" r="5" fill="#7a7a6a"/>
+    <circle cx="60" cy="220" r="5" fill="#7a7a6a"/>
+  </g>
+  <text x="60" y="245" font-family="Inter, sans-serif" font-size="9" fill="#7a7a6a" text-anchor="middle">all wire traffic</text>
+
+  <!-- funnel -->
+  <polygon points="100,110 220,110 175,175 145,175" fill="#123a24" stroke="#1a6b3c" stroke-width="1.5"/>
+  <rect x="145" y="175" width="30" height="20" fill="#123a24" stroke="#1a6b3c" stroke-width="1.5"/>
+  <text x="160" y="105" font-family="ui-monospace, monospace" font-size="11" fill="#2d9e5f" text-anchor="middle" font-weight="700">BPF</text>
+
+  <line x1="70" y1="120" x2="105" y2="118" stroke="#2d9e5f" stroke-width="1.5" marker-end="url(#arrG)"/>
+  <line x1="70" y1="180" x2="105" y2="150" stroke="#2d9e5f" stroke-width="1.5" marker-end="url(#arrG)"/>
+
+  <line x1="160" y1="195" x2="160" y2="230" stroke="#2d9e5f" stroke-width="1.5" marker-end="url(#arrG)"/>
+
+  <!-- saved file -->
+  <rect x="120" y="235" width="80" height="50" rx="6" fill="#0f2a1a" stroke="#1a6b3c" stroke-width="1.5"/>
+  <text x="160" y="256" font-family="Inter, sans-serif" font-size="9" fill="#2d9e5f" text-anchor="middle" font-weight="700">SAVED FILE</text>
+  <text x="160" y="270" font-family="ui-monospace, monospace" font-size="9" fill="#f0efc8" text-anchor="middle">only matches</text>
+
+  <rect x="30" y="292" width="420" height="30" rx="6" fill="#0f2a1a" stroke="#1a6b3c" stroke-width="1"/>
+  <text x="240" y="311" font-family="ui-monospace, monospace" font-size="12" fill="#f0efc8" text-anchor="middle">tcp port 80</text>
+
+  <!-- RIGHT: display filter -->
+  <text x="720" y="65" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#a06bd6" text-anchor="middle" letter-spacing="1">DISPLAY FILTER</text>
+  <text x="720" y="82" font-family="Inter, sans-serif" font-size="10" fill="#7a7a6a" text-anchor="middle">hides/shows from what's already captured — nothing deleted</text>
+
+  <!-- full captured set, all dots kept -->
+  <g>
+    <circle cx="540" cy="120" r="5" fill="#a06bd6"/>
+    <circle cx="540" cy="140" r="5" fill="#3a3a3a" stroke="#555"/>
+    <circle cx="540" cy="160" r="5" fill="#3a3a3a" stroke="#555"/>
+    <circle cx="540" cy="180" r="5" fill="#a06bd6"/>
+    <circle cx="540" cy="200" r="5" fill="#3a3a3a" stroke="#555"/>
+    <circle cx="540" cy="220" r="5" fill="#3a3a3a" stroke="#555"/>
+  </g>
+  <text x="540" y="245" font-family="Inter, sans-serif" font-size="9" fill="#7a7a6a" text-anchor="middle">everything, still on disk</text>
+
+  <!-- eye/lens icon -->
+  <ellipse cx="660" cy="150" rx="45" ry="30" fill="none" stroke="#a06bd6" stroke-width="2"/>
+  <circle cx="660" cy="150" r="12" fill="#2a1a3a" stroke="#a06bd6" stroke-width="1.5"/>
+
+  <line x1="550" y1="120" x2="618" y2="140" stroke="#a06bd6" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arrM)"/>
+  <line x1="550" y1="180" x2="618" y2="158" stroke="#a06bd6" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arrM)"/>
+
+  <line x1="700" y1="150" x2="740" y2="150" stroke="#a06bd6" stroke-width="1.5" marker-end="url(#arrM)"/>
+
+  <!-- highlighted subset visible -->
+  <circle cx="770" cy="130" r="5" fill="#a06bd6"/>
+  <circle cx="770" cy="150" r="5" fill="#a06bd6"/>
+  <text x="800" y="153" font-family="Inter, sans-serif" font-size="9" fill="#a06bd6">shown</text>
+
+  <rect x="670" y="235" width="120" height="50" rx="6" fill="#241a2e" stroke="#a06bd6" stroke-width="1.5"/>
+  <text x="730" y="256" font-family="Inter, sans-serif" font-size="9" fill="#a06bd6" text-anchor="middle" font-weight="700">SAME FILE</text>
+  <text x="730" y="270" font-family="ui-monospace, monospace" font-size="9" fill="#f0efc8" text-anchor="middle">nothing removed</text>
+
+  <rect x="510" y="292" width="420" height="30" rx="6" fill="#241a2e" stroke="#a06bd6" stroke-width="1"/>
+  <text x="720" y="311" font-family="ui-monospace, monospace" font-size="12" fill="#f0efc8" text-anchor="middle">tcp.port == 80</text>
+</svg>

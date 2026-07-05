@@ -1,0 +1,176 @@
+---
+title: "Wireshark — The Complete Breakdown"
+slug: "wireshark-the-complete-breakdown"
+date: "2026-07-06"
+readTime: "15 min"
+category: "Networking"
+categoryColor: "#1a5a6b"
+excerpt: "Every time you open a browser or connect to WiFi, your device is talking — in packets, hundreds of times a second. Wireshark makes that invisible conversation visible. Every column, every filter, every feature, section by section."
+coverImage: "/images/posts/wireshark-cover.jpg"
+featured: true
+tags: ["Wireshark", "Network Forensics", "Packet Analysis", "Networking"]
+---
+
+Every time you open a browser, send a message, or connect to WiFi, your device is doing one thing continuously: talking. Not in words — in packets. Small, structured pieces of data flying across the network, hundreds of times a second, invisible to you.
+
+Wireshark makes that invisible conversation visible. It's the tool network admins use to fix broken connections, the tool security analysts use to catch intrusions — and the same tool an attacker on your café WiFi could use to watch what you're sending. One tool. Two completely different intentions. This is everything inside it, section by section.
+
+## 1. Default Columns — What You're Actually Looking At
+
+Open Wireshark and start any capture, and you'll see a table filling up in real time. Five columns matter most:
+
+- **No.** — the packet's position in the capture, in order
+- **Time** — seconds since the capture started (not a clock time)
+- **Source / Destination** — the IP or MAC address the packet came from and is going to
+- **Protocol** — what "language" the packet is speaking (TCP, DNS, HTTP...)
+- **Length** — size of that packet in bytes
+
+This row-by-row list is the raw material. Everything else in Wireshark exists to help you make sense of it faster.
+
+![The default packet list — five columns, color-coded rows, the raw material every analysis starts from](/images/posts/wireshark-packet-list.svg)
+
+## 2. Capture Filters vs Display Filters — The Most Confused Concept
+
+This trips up almost everyone starting out.
+
+Capture filters decide what gets recorded before the capture even starts. They use BPF syntax — short, blunt: `tcp port 80`. Once you're capturing, you can't change this filter without restarting.
+
+Display filters don't touch what was recorded — they just hide/show packets from what's already captured. Syntax looks different: `tcp.port == 80`.
+
+Practical example: if you're monitoring a busy office network and only care about web traffic, a capture filter of `tcp port 80` keeps your file lightweight from the start. But if you already have a full capture and want to isolate one conversation after the fact, that's display filter territory — `ip.addr == 192.168.1.50`.
+
+![Capture filter decides what's recorded; display filter only decides what's shown — the file underneath never changes](/images/posts/wireshark-filters-flow.svg)
+
+<Callout>
+  Rule of thumb: capture filters shrink the file, display filters shrink the
+  view. If you're not sure which one you need, start with a display filter —
+  it's reversible. A capture filter mistake means restarting the capture.
+</Callout>
+
+## 3. Logical Operators — Combining Filters Like a Sentence
+
+Filters become powerful when you chain them:
+
+```text
+ip.addr == 192.168.1.50 and http     — everything from that one device, but only its HTTP traffic
+tcp.port == 80 or tcp.port == 443    — anything on standard web ports, encrypted or not
+```
+
+The operators — `and`/`&&`, `or`/`||`, `not`/`!`, `xor`/`^^` — work exactly like logic you already know. `eq`/`==`, `ne`/`!=`, `gt`/`>`, `lt`/`<` handle comparisons. Once these two are second nature, you can build almost any filter Wireshark supports.
+
+## 4. IP-Based Filters — Isolating One Device
+
+On a shared network with dozens of devices, you rarely want everything. IP filters narrow the noise:
+
+- `ip.addr == 10.0.5.42` — any traffic to or from this one device
+- `ip.src` / `ip.dst` — split it by direction only
+- `ip.addr == 10.0.5.1/24` — an entire subnet at once
+- `!(ip.addr == 10.0.5.1)` — exclude one device, show everyone else
+
+This is usually step one in any real investigation: find the device that's misbehaving, then filter down to just its conversation.
+
+![A network switch — the physical layer underneath every ip.addr filter you'll ever write](/images/posts/wireshark-server-cables.jpg)
+
+## 5. Port & Protocol Filters — Following One Service
+
+Ports tell you what kind of conversation is happening. `tcp.port == 22` is SSH traffic. `udp.port == 53` is DNS. Combine with method-level filters like `http.request.method == "POST"` and you've isolated the exact moment a form — a login, a checkout — was submitted.
+
+This is also where `tcp.flags.syn == 1` becomes relevant: SYN packets mark the start of a new connection. A sudden flood of SYNs to different ports from one source is a classic signature of port scanning.
+
+## 6. Protocol Quick Reference
+
+- **HTTP** — unencrypted web traffic, fully readable
+- **DNS** — domain name lookups; shows every site a device tried to resolve
+- **TCP/UDP** — the transport layer underneath almost everything
+- **ARP** — how devices on a local network find each other's hardware addresses
+- **ICMP** — ping and network diagnostics
+- **FTP** — file transfer, still shockingly common in cleartext
+- **TLS/SSL** — encrypted traffic; Wireshark sees that it happened, not what was inside
+
+## 7. Capturing Modes — Promiscuous vs Monitor
+
+Normally, a network card only reads packets addressed to it. Promiscuous mode overrides that — the card reads everything passing on the segment, not just its own traffic. This is the mode that turns a laptop on public WiFi into a listening device for the whole network.
+
+Monitor mode is the wireless equivalent — capturing all WiFi traffic in range, including from devices you're not even connected to.
+
+## 8. Keyboard Shortcuts & Toolbar
+
+The daily-driver combos: `Ctrl+E` starts/stops a capture, `Ctrl+F` finds a specific packet, `Ctrl+R` reloads. The toolbar mirrors this — Start, Stop, Save, Reload, Colorize — nothing exotic, just the controls you'll use in every session.
+
+## 9. Color Coding — Reading a Capture at a Glance
+
+Wireshark auto-colors packets so patterns jump out before you read a single field:
+
+![Wireshark's default coloring rules — the palette an analyst reads before reading a single byte](/images/posts/wireshark-color-coding.svg)
+
+An experienced analyst can scan a capture and spot trouble just from the color pattern, before reading a single byte.
+
+## 10. Follow Stream — The "Wait, Seriously?" Moment
+
+![A laptop on public café WiFi — the exact setting where Follow Stream stops being a diagnostic feature and starts being a warning](/images/posts/wireshark-cafe-wifi.jpg)
+
+Right-click any packet → Follow → TCP Stream, and Wireshark reconstructs the entire conversation in order — not as scattered packets, but as the actual data exchanged.
+
+Here's the part that should genuinely concern anyone using public WiFi: if a login form is submitted over plain HTTP (not HTTPS), Follow Stream reconstructs that submission — readable, in order, no decryption needed. This isn't a hacking technique. It's a built-in feature. It's exactly why "look for the padlock" advice exists.
+
+![Follow → TCP Stream reconstructs a plain-HTTP login exactly as it was submitted — no decryption required](/images/posts/wireshark-follow-stream.svg)
+
+## 11. Statistics Menu — Where Analysis Actually Happens
+
+- **Protocol Hierarchy** — a percentage breakdown of every protocol seen, fastest way to spot what's dominating a network
+- **Conversations** — who's talking to whom, and how much
+- **Endpoints** — every unique device involved, ranked by traffic volume
+- **IO Graphs** — traffic volume plotted over time — this is how analysts spot "beaconing," regular unexplained check-ins that hint at malware phoning home to a command server
+- **Flow Graph** — a visual, sequential map of a conversation
+
+This is the difference between reading packets one at a time and actually understanding what happened across an entire capture.
+
+![Protocol Hierarchy breaks a capture down by percentage; the IO Graph's regular spikes are the signature of beaconing malware](/images/posts/wireshark-statistics-tshark.svg)
+
+## 12. Expert Info — Wireshark's Built-In Alarm System
+
+Analyze → Expert Info auto-flags anomalies without you asking — retransmissions, duplicate ACKs, out-of-order packets. The filter `tcp.analysis.flags` surfaces all of it directly. This is often the first thing a network engineer checks when something "feels wrong" but they don't know why yet.
+
+## 13. SSL/TLS Decryption — Legal and Ethical Boundaries
+
+Wireshark can decrypt HTTPS — but only under a specific, legitimate condition: using the `SSLKEYLOGFILE` environment variable to log your own browser's session keys. This lets developers debug their own encrypted traffic locally. It does not let you decrypt someone else's HTTPS session. Encryption still holds; this is a self-inspection tool, not a bypass.
+
+<Callout>
+  SSLKEYLOGFILE only ever logs keys for sessions your own browser negotiated
+  on your own machine. There is no equivalent trick for someone else's
+  traffic — that's what "the encryption held" actually means in practice.
+</Callout>
+
+## 14. TShark — Wireshark Without the Interface
+
+For anyone comfortable with a terminal, TShark is Wireshark's command-line sibling — scriptable, automatable, no GUI required.
+
+```text
+tshark -i eth0                              — live capture from the terminal
+tshark -r file.pcap -Y "http"               — apply a display filter to a saved file
+tshark -r file.pcap -q -z io,phs            — protocol hierarchy, straight to your terminal
+tshark -r file.pcap -q -z conv,tcp          — conversation statistics, no clicking required
+```
+
+This is the tier serious network and security professionals actually live in day to day.
+
+## 15. Capture File Tools & GeoIP
+
+`mergecap` combines multiple capture files into one; `editcap` splits large captures or pulls out a specific time window — both essential once you're working with hours of traffic instead of minutes.
+
+GeoIP resolution (with a MaxMind database) maps captured IPs to real-world locations — useful for a fast gut-check on whether a connection is going somewhere it has no business going.
+
+## What This Actually Means for You
+
+None of this requires a hacker. A student, a curious IT employee, anyone with a laptop and free software can see this much of a network's traffic. That's not a flaw in Wireshark — it's exactly what it was built to do, transparently, for legitimate diagnosis and research.
+
+The protection isn't hiding from Wireshark. It's making sure there's nothing readable for it to show: HTTPS everywhere, VPNs on public WiFi, and the basic instinct to check for that padlock before typing anything sensitive.
+
+<Callout>
+  Ethical note: capturing traffic on a network you don't own or have explicit
+  permission to monitor is illegal in most jurisdictions, India included.
+  Everything above is legal on your own home lab or with authorization —
+  never on a network that isn't yours.
+</Callout>
+
+Full cheat sheet carousel → **@cyberbhagya**. Comment **WIRESHARK** for the breakdown.
