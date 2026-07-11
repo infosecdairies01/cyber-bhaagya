@@ -13,6 +13,17 @@ export interface ArticleMeta {
 // Sorted newest-first — always keep this order so UI doesn't need to sort
 export const articles: ArticleMeta[] = [
   {
+    slug: 'nmap-the-tool-that-sees-networks-before-you-do',
+    title: 'Nmap: The Tool That Sees Networks Before You Do',
+    excerpt: "Everyone throws the word around like it's common knowledge. It isn't. Here's Nmap explained as a concept you actually get — TCP handshakes, scan types, port states, and where the legal line really is.",
+    category: 'Reconnaissance',
+    categoryColor: '#6b4a1a',
+    date: 'July 11, 2026',
+    readTime: '11 min',
+    coverImage: '/images/posts/nmap-cover.svg',
+    featured: true,
+  },
+  {
     slug: 'wireshark-the-complete-breakdown',
     title: 'Wireshark — The Complete Breakdown',
     excerpt: "Every time you go online, your device is talking — in packets, hundreds of times a second. Wireshark makes that invisible conversation visible. Every column, every filter, every feature, section by section.",
