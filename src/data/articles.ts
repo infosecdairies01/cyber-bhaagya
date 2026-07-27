@@ -13,6 +13,17 @@ export interface ArticleMeta {
 // Sorted newest-first — always keep this order so UI doesn't need to sort
 export const articles: ArticleMeta[] = [
   {
+    slug: '3-frameworks-every-cybersecurity-team-misses',
+    title: 'The 3 Frameworks Every Cybersecurity Team Misses',
+    excerpt: "Your SOC knows MITRE ATT&CK and OWASP Top 10 cold. Ask about NIST CSF, CIS Controls v8, or Zero Trust and you get blank stares — and that's exactly the gap red teams walk through.",
+    category: 'Strategy',
+    categoryColor: '#5a1a4a',
+    date: 'July 27, 2026',
+    readTime: '7 min',
+    coverImage: '/images/posts/frameworks-cover.svg',
+    featured: true,
+  },
+  {
     slug: 'nmap-the-tool-that-sees-networks-before-you-do',
     title: 'Nmap: The Tool That Sees Networks Before You Do',
     excerpt: "Everyone throws the word around like it's common knowledge. It isn't. Here's Nmap explained as a concept you actually get — TCP handshakes, scan types, port states, and where the legal line really is.",

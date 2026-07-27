@@ -1,0 +1,96 @@
+---
+title: "The 3 Frameworks Every Cybersecurity Team Misses"
+slug: "3-frameworks-every-cybersecurity-team-misses"
+date: "2026-07-27"
+readTime: "7 min"
+category: "Strategy"
+categoryColor: "#5a1a4a"
+excerpt: "Your SOC knows MITRE ATT&CK and OWASP Top 10 cold. Ask about NIST CSF, CIS Controls v8, or Zero Trust and you get blank stares — and that's exactly the gap red teams walk through."
+coverImage: "/images/posts/frameworks-cover.svg"
+featured: true
+tags: ["NIST", "CIS Controls", "Zero Trust", "Strategy"]
+---
+
+Your SOC team knows MITRE ATT&CK. They've read OWASP Top 10. They follow the latest CVE drops.
+
+But ask them about the NIST Cybersecurity Framework, and you get blank stares. Ask about CIS Controls v8, and they say "yeah, we use v7." Ask about Zero Trust, and they say "sure, we're implementing that."
+
+None of them are actually doing any of it — and that's not a coincidence. That's the gap red teamers exploit.
+
+## Why Teams Miss These
+
+Most security teams build their defense roadmap backwards: buy tools first, hire analysts to run the tools, then hope the analysts know what they're doing. What's missing is a framework — a systematic way to *think* about security — before any of that spending happens.
+
+MITRE ATT&CK is sexy because it's visual: a matrix of tactics analysts can point to. OWASP Top 10 is the same — concrete, checkable, feels productive. NIST CSF, CIS Controls, and Zero Trust don't offer that instant payoff. They require thinking beyond the individual tool or vulnerability and building an actual system — and most teams would rather install another product.
+
+Red teamers know this. They scan the gap between your tools and your actual strategy, and walk right through it.
+
+## Framework 1: NIST Cybersecurity Framework
+
+NIST CSF is a 5-pillar governance model — the architecture for a security program that actually works:
+
+1. **Identify** — Map everything you own. Assets, data, systems, users.
+2. **Protect** — Build defenses around critical assets: segmentation, encryption, access control.
+3. **Detect** — Find threats in real time via monitoring, logging, alerts.
+4. **Respond** — React fast: playbooks, triage, containment.
+5. **Recover** — Restore, patch, rebuild.
+
+Most teams skip straight to Detect or Respond — buy a SIEM, hire analysts, call it done. But without Identify and Protect first, you're detecting threats to assets you never mapped, and protecting things you never inventoried.
+
+<StatCallout stat="200 days" label="Average time an attacker sits undetected inside a network before discovery — a direct symptom of a weak Detect pillar." />
+
+Start with Identify. Spend 2–4 weeks mapping every server, endpoint, and IoT device; every database with sensitive data; every user and their access; every third-party connection. Anywhere the answer is "not really," you've found your first gap. Only after Identify and Protect are solid should you invest heavily in Detect.
+
+**Reference:** [nist.gov/cyberframework](https://www.nist.gov/cyberframework)
+
+## Framework 2: CIS Controls v8
+
+CIS Controls is a prioritized list of 18 tactical security controls, organized into three implementation groups:
+
+- **IG1** — basic controls every org should have (asset management, access control, monitoring)
+- **IG2** — intermediate controls for larger security budgets (network defense, incident response)
+- **IG3** — advanced controls for high-risk industries (threat intel, pentesting, advanced detection)
+
+CIS Controls is the translation layer between NIST CSF's strategy and your actual tools. NIST says "protect critical assets." CIS Controls says "here are the 18 specific ways to do that." Without it, you're implementing NIST blindly.
+
+The catch: CIS Controls was updated to v8 in 2021, and most organizations are still running on v7 logic — priorities changed, controls were added, emphasis shifted, and most teams never re-read the update.
+
+Pick your implementation group — IG1 for a startup, IG2 or IG3 for enterprise — then audit your environment against all 18 controls: Do we have this? Is it working? Is it maintained? Most orgs find a 40–50% failure rate on the first pass. That's your 90-day roadmap.
+
+**Reference:** [cisecurity.org/controls/v8](https://www.cisecurity.org/controls/v8/)
+
+## Framework 3: Zero Trust Architecture
+
+Zero Trust flips the traditional model on its head.
+
+**Traditional:** assume the perimeter is secure; once inside, trust users and devices.
+**Zero Trust:** never trust, always verify — every user, device, and request, at every access point, continuously, across five pillars: identity, device, network, application, and data.
+
+Orgs that claim to be "zero trust" usually just mean they added MFA or a VPN. Real Zero Trust means every access re-verifies, every time — your CEO's laptop doesn't get a pass because they've worked there ten years.
+
+<IncidentBox title="Fake Zero Trust, Real Breach">
+This is exactly the gap red teamers exploit: phish one MFA prompt and move laterally because identity was verified once, then trusted forever. Compromise one device and reach everything on it, because the device was trusted rather than re-checked. Get onto the VPN once and move freely, because the network itself was the trust boundary.
+</IncidentBox>
+
+Map every user, device, and application, then ask for each pairing: "should this access always be allowed?" If the honest answer is "always," it isn't zero trust. If it's "depends on context," it is.
+
+**Reference:** [microsoft.com/security/business/zero-trust](https://www.microsoft.com/security/business/zero-trust)
+
+## How the Three Work Together
+
+They're not separate — they're nested:
+
+- **NIST CSF** is the mindset: identify, protect, detect, respond, recover.
+- **CIS Controls** is the tactical checklist: 18 specific controls.
+- **Zero Trust** is the implementation lens: how to think about every single access.
+
+Implement CIS Controls without NIST CSF and you're just checking boxes. Implement NIST CSF without CIS Controls and you're guessing at tactics. Do both without Zero Trust and you're still building a perimeter-based model — one red teamers bypass in hours.
+
+## Your 30-Day Action Plan
+
+**Week 1** — Read the NIST CSF overview. Audit your Identify phase: what's missing?
+**Week 2** — Read the CIS Controls v8 summary. Map your current controls against the 18.
+**Week 3** — Learn the Zero Trust basics. Pick one user journey and check if it's verified at every step.
+**Week 4** — Pick one gap from weeks 1–3 and build a 90-day roadmap to close it.
+
+MITRE ATT&CK is sexy. OWASP Top 10 is practical. But NIST CSF, CIS Controls v8, and Zero Trust are what actually separate organizations that get breached from the ones that don't — and red teamers already know which of the three your org skipped.
