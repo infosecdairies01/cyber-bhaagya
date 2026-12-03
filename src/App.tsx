@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
+import { Analytics } from '@vercel/analytics/react'
 import CustomCursor from './components/CustomCursor'
 import Navbar from './components/Navbar'
 
@@ -56,6 +57,7 @@ export default function App() {
       <Suspense fallback={<PageFallback />}>
         <AnimatedRoutes />
       </Suspense>
+      <Analytics />
     </BrowserRouter>
   )
 }
